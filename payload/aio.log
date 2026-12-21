@@ -1,0 +1,26 @@
+﻿payload folder: C:\Users\WDAGUtilityAccount\Downloads\RRTool_Public_NoKey_[unknowncheats.me]_\RRTool_Public_NoKey\2_src_port\payload
+Felonious Funnery  —  Rob Run
+hypervisor present : YES
+VBS registry       : ENABLED
+memory integrity   : not set
+credential guard   : not set
+FAILED: Virtualization-based security is active.
+
+The driver mapper cannot load an image while these are enabled.
+
+Hypervisor running : YES
+VBS (DeviceGuard)  : ENABLED
+Memory Integrity   : disabled
+Credential Guard   : disabled
+
+Disable them and reboot:
+  1. Windows Security > Device security > Core isolation
+     > Memory integrity = Off.
+  2. Group Policy > Computer Configuration > Administrative Templates
+     > System > Device Guard > Turn on Virtualization Based Security
+     = Disabled.
+     (or set EnableVirtualizationBasedSecurity = 0 under
+     HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard)
+  3. Turn off Hyper-V, WSL2, Windows Sandbox and Docker Desktop,
+     then run:  bcdedit /set hypervisorlaunchtype off
+  4. Reboot, then run this launcher again.
